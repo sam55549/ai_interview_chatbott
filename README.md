@@ -230,7 +230,7 @@ B.Tech Artificial Intelligence & Data Science
 - Computer Vision
 - Cloud AI
 
-**GitHub:** https://github.com/YOUR_USERNAME
+**GitHub:** https://github.com/sam55549
 
 **LinkedIn:** https://linkedin.com/in/YOUR_PROFILE
 
