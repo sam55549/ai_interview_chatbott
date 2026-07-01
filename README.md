@@ -1,136 +1,242 @@
-# AI Interview Coach + ATS Resume Checker
 
-A RAG-based interview coaching chatbot with an ATS resume checker, built with PyTorch/
-sentence-transformers (local retrieval), Streamlit (UI), and Hugging Face Inference
-Providers (cloud generation — no local model load, so it runs fine on 8GB RAM).
+# 🤖 AI Interview Coach & ATS Resume Analyzer
 
-## Project structure
-```
-interview-ragbot/
-├── app.py                  # Streamlit entrypoint
-├── rag/
-│   ├── store.py             # shared embedder + Chroma vector store
-│   ├── ingest.py             # chunks & embeds data/interview_corpus/
-│   ├── retriever.py          # similarity search
-│   └── coach.py               # HF Inference Providers client + RAG generation
+An AI-powered interview preparation platform that helps users practice interviews, receive personalized coaching, and analyze resumes for ATS compatibility using Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs).
+
+🌐 **Live Demo:** https://aiinterviewchatbott-production.up.railway.app
+
+---
+
+## 📌 About the Project
+
+AI Interview Coach & ATS Resume Analyzer is a Generative AI application designed to help job seekers improve their interview performance and optimize their resumes.
+
+The application uses Retrieval-Augmented Generation (RAG) to provide context-aware interview coaching and includes an ATS Resume Analyzer that evaluates resumes uploaded in PDF and DOCX formats.
+
+---
+
+## ✨ Features
+
+### 🎤 AI Interview Coach
+- Practice technical and HR interview questions
+- AI-powered interview guidance
+- Context-aware responses using RAG
+- Adjustable response temperature
+- Customizable response length
+
+### 📄 ATS Resume Analyzer
+- Upload PDF resumes
+- Upload DOCX resumes
+- Extract resume content
+- Analyze ATS compatibility
+- Receive resume improvement suggestions
+
+### 🧠 AI & RAG
+- Semantic document retrieval
+- Context-aware response generation
+- Vector search using FAISS
+- Hugging Face LLM integration
+
+### ☁️ Deployment
+- Dockerized application
+- Railway deployment
+- GitHub integration
+
+---
+
+# 🛠️ Tech Stack
+
+### Languages
+- Python
+
+### Framework
+- Streamlit
+
+### AI / GenAI
+- Hugging Face Inference API
+- Retrieval-Augmented Generation (RAG)
+- Sentence Transformers
+
+### Vector Database
+- FAISS
+
+### Resume Parsing
+- PyPDF2
+- python-docx
+
+### Deployment
+- Docker
+- Railway
+
+### Version Control
+- Git
+- GitHub
+
+---
+
+# 📂 Project Structure
+
+```text
+AI_Interview_Coach/
+│
 ├── ats/
-│   ├── parser.py              # PDF/DOCX resume text extraction
-│   ├── scorer.py               # keyword + semantic ATS scoring
-│   └── report.py               # HF-generated resume feedback
+├── rag/
 ├── data/
-│   ├── interview_corpus/      # sample Q&A / STAR / SWE prep markdown files
-│   └── skills_bank.json       # role -> keyword list for ATS matching
-├── requirements.txt
+├── app.py
 ├── Dockerfile
-├── docker-compose.yml
-└── .env.example
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
 ---
 
-## 1. Local setup
+# 🚀 Installation
+
+Clone the repository
 
 ```bash
-git clone <your-repo-url>
-cd interview-ragbot
+git clone https://github.com/YOUR_USERNAME/AI_Interview_Coach.git
+```
+
+Move into the project
+
+```bash
+cd AI_Interview_Coach
+```
+
+Create a virtual environment
+
+```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+```
+
+Activate the virtual environment
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Get a Hugging Face token at https://huggingface.co/settings/tokens with the
-**"Make calls to Inference Providers"** permission checked.
+---
 
-```bash
-cp .env.example .env
-# edit .env and paste your token: HF_TOKEN=hf_...
+# 🔑 Environment Variables
+
+Create a `.env` file and add:
+
+```env
+HF_TOKEN=your_huggingface_token
+HF_MODEL=meta-llama/Llama-3.1-8B-Instruct
 ```
 
-Ingest the sample corpus into the local vector store (re-run this any time you add
-files to `data/interview_corpus/`):
-```bash
-python -m rag.ingest
-```
+---
 
-Run the app:
+# ▶️ Run the Application
+
 ```bash
 streamlit run app.py
 ```
-Open http://localhost:8501 — you should see two tabs: **Interview Coach** and
-**ATS Resume Checker**.
-
-### Extending the corpus
-Add more `.md` or `.txt` files to `data/interview_corpus/` (one topic per file works
-well), then re-run `python -m rag.ingest`. Add more roles/keywords to
-`data/skills_bank.json` for better ATS matching on non-SWE roles.
 
 ---
 
-## 2. Test with Docker locally
+# 🐳 Docker
+
+Build the Docker image
 
 ```bash
-docker compose up --build
+docker build -t ai-interview-coach .
 ```
-Visit http://localhost:8501. The image pre-ingests the sample corpus at build time,
-so it's usable immediately.
 
----
-
-## 3. Push to GitHub
-
-If you don't have a repo yet:
+Run the container
 
 ```bash
-cd interview-ragbot
-git init
-git add .
-git commit -m "Initial commit: RAG interview coach + ATS checker"
+docker run -p 8501:8501 ai-interview-coach
 ```
-
-Create a new empty repo on GitHub (github.com/new — don't initialize with a README,
-you already have one), then:
-
-```bash
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git branch -M main
-git push -u origin main
-```
-
-**Important**: `.env` is already in `.gitignore`, so your token won't be pushed.
-Never commit it.
 
 ---
 
-## 4. Deploy on Railway
+# ☁️ Live Demo
 
-1. Go to https://railway.app and sign in with GitHub.
-2. Click **New Project** → **Deploy from GitHub repo** → select your repo.
-3. Railway auto-detects the `Dockerfile` and builds it.
-4. Go to the service's **Variables** tab and add:
-   - `HF_TOKEN` = your Hugging Face token
-   - (optional) `HF_MODEL` = `Qwen/Qwen2.5-7B-Instruct` if you want a different/ungated model
-5. Under **Settings → Networking**, click **Generate Domain** to get a public URL.
-6. Railway will redeploy automatically on every push to `main`.
+**Railway Deployment**
 
-That's it — your app will be live at the generated `*.up.railway.app` URL.
-
-### If you hit HF rate limits
-The free HF Inference Providers tier has rate limits suitable for personal/demo use,
-not high traffic. If you hit limits: switch to an ungated model like
-`Qwen/Qwen2.5-7B-Instruct` via the `HF_MODEL` env var, wait for the limit to reset, or
-upgrade to HF PRO ($9/month) for higher limits.
-
-### If a model requires gated access
-Some models (certain Llama variants) require accepting a license on the model's
-Hugging Face page first, using the same account as your token. If you get an access
-error, visit the model page on huggingface.co and accept the terms, or switch to an
-ungated model.
+https://aiinterviewchatbott-production.up.railway.app
 
 ---
 
-## 5. Next steps / ideas
-- Fine-tune the `all-MiniLM-L6-v2` embedder on interview-domain pairs for sharper retrieval.
-- Add a "mock interview mode" that asks questions from the corpus proactively instead of
-  waiting for the user to prompt.
-- Expand `skills_bank.json` with more roles and synonyms (e.g. "ML" vs "machine learning").
-- Add resume-section-aware parsing (experience vs skills vs education) for more precise scoring.
+# 📸 Screenshots
+
+### Home Page
+
+_Add screenshot here_
+
+### AI Interview Coach
+
+_Add screenshot here_
+
+### ATS Resume Analyzer
+
+_Add screenshot here_
+
+---
+
+# 📚 Key Highlights
+
+- AI-powered interview preparation
+- Retrieval-Augmented Generation (RAG)
+- Resume ATS analysis
+- Semantic search using FAISS
+- PDF & DOCX resume support
+- Docker containerization
+- Railway cloud deployment
+- Hugging Face Inference API integration
+
+---
+
+# 🚀 Future Enhancements
+
+- User authentication
+- Interview history
+- PostgreSQL database
+- Voice-based mock interviews
+- Performance dashboard
+- Resume comparison
+- Export interview reports
+
+---
+
+# 👩‍💻 Author
+
+**Samyuktha**
+
+B.Tech Artificial Intelligence & Data Science
+
+### Interests
+- Generative AI
+- Machine Learning
+- Natural Language Processing
+- Computer Vision
+- Cloud AI
+
+**GitHub:** https://github.com/YOUR_USERNAME
+
+**LinkedIn:** https://linkedin.com/in/YOUR_PROFILE
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
