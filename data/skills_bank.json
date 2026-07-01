@@ -1,0 +1,23 @@
+{
+  "software_engineering": [
+    "python", "java", "javascript", "typescript", "c++", "go", "rust",
+    "react", "node.js", "django", "flask", "fastapi", "sql", "nosql",
+    "postgresql", "mongodb", "redis", "docker", "kubernetes", "aws",
+    "gcp", "azure", "ci/cd", "git", "rest api", "graphql", "microservices",
+    "system design", "data structures", "algorithms", "unit testing",
+    "agile", "scrum"
+  ],
+  "data_science": [
+    "python", "r", "sql", "pandas", "numpy", "scikit-learn", "pytorch",
+    "tensorflow", "machine learning", "deep learning", "nlp",
+    "data visualization", "tableau", "power bi", "statistics",
+    "a/b testing", "feature engineering", "model deployment", "spark",
+    "airflow", "etl"
+  ],
+  "product_management": [
+    "product roadmap", "user research", "a/b testing", "agile", "scrum",
+    "stakeholder management", "prioritization", "kpi", "okr",
+    "go-to-market", "competitive analysis", "user stories", "jira",
+    "figma", "sql", "product analytics"
+  ]
+}
